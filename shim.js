@@ -7,14 +7,18 @@
 
   /* đăng nhập / đăng xuất bằng địa chỉ #dang-nhap và #dang-xuat */
   function authFlow(){
-    var h=location.hash;
-    if(h==='#dang-xuat'){try{localStorage.removeItem(TK)}catch(e){}location.replace(location.pathname);return Promise.resolve(false)}
-    if(h!=='#dang-nhap')return Promise.resolve(true);
+    var h=location.hash,pth=location.pathname.replace(/\/+$/,'').toLowerCase();
+    var isOut=h==='#dang-xuat'||pth==='/dang-xuat';
+    var isIn=h==='#dang-nhap'||pth==='/dang-nhap'||pth==='/admin'||pth==='/login';
+    if(isOut){try{localStorage.removeItem(TK)}catch(e){}location.replace('/');return Promise.resolve(false)}
+    if(!isIn){if(pth&&pth!=='/index.html'&&pth!=='/'){history.replaceState(null,'','/'+location.hash)}return Promise.resolve(true)}
     var pw=window.prompt('Mật khẩu chủ cửa hàng:');
-    if(!pw){location.replace(location.pathname);return Promise.resolve(false)}
+    if(!pw){location.replace('/');return Promise.resolve(false)}
     return api('/api/login',{method:'POST',body:JSON.stringify({password:pw})}).then(function(j){
-      localStorage.setItem(TK,j.token);location.replace(location.pathname+'#bang-gia');return true
-    }).catch(function(){alert('Sai mật khẩu.');location.replace(location.pathname);return false});
+      localStorage.setItem(TK,j.token);
+      if(pth&&pth!=='/'){location.replace('/#bang-gia');return false}
+      location.replace('/#bang-gia');return true
+    }).catch(function(){alert('Sai mật khẩu.');location.replace('/');return false});
   }
 
   window.addEventListener('hashchange',function(){if(location.hash==='#dang-nhap'||location.hash==='#dang-xuat')location.reload()});

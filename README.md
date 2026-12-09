@@ -22,7 +22,7 @@
 ## Sử dụng
 
 - **Khách hàng:** mở `https://<ten-web>.vercel.app`.
-- **Chủ tiệm đăng nhập:** mở `https://<ten-web>.vercel.app/#dang-nhap`, rồi gõ mật khẩu.
-- **Đăng xuất:** mở `.../#dang-xuat`.
+- **Chủ tiệm đăng nhập:** mở `https://<ten-web>.vercel.app/dang-nhap`, rồi gõ mật khẩu.
+- **Đăng xuất:** mở `.../dang-xuat`.
 
 Lần chạy đầu, web dùng bảng giá có sẵn trong `index.html`. Từ lần đầu anh bấm "Lưu & cập nhật", giá sẽ được lưu trên máy chủ. Mỗi lần lưu, máy chủ giữ lại một bản sao lưu của lần trước, ở khoá `catalog:backup`.
