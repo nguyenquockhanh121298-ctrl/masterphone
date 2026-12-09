@@ -28,7 +28,7 @@ async function redis(...cmd) {
 }
 
 function adminToken() {
-  const pw = process.env.ADMIN_PASSWORD;
+  const pw = String(process.env.ADMIN_PASSWORD || '').trim();
   if (!pw) return null;
   return crypto.createHmac('sha256', pw).update('masterphone-admin').digest('hex');
 }
