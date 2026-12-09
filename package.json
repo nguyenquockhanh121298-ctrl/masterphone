@@ -1,0 +1,7 @@
+{
+  "name": "masterphone-bang-gia",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bảng giá, báo giá và bảo hành – Masterphone Cần Thơ",
+  "engines": { "node": ">=18" }
+}
